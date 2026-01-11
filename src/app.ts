@@ -1,0 +1,17 @@
+import {Elysia} from "elysia";
+import logger from "./utils/logger/logger";
+
+
+const app = new Elysia()
+.onRequest(({request}) => {
+
+    logger.info(`[REQ] ${request.method} ${request.url}`)
+
+})
+.onAfterHandle(({request, set}) => {
+
+    logger.info(`[RES] ${request.method} ${request.url} ${set.status}`)
+
+})
+
+export default app;
