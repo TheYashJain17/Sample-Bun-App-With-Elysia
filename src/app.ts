@@ -1,5 +1,6 @@
 import {Elysia} from "elysia";
 import logger from "./utils/logger/logger";
+import healthRouter from "./routes/user.routes";
 
 
 const app = new Elysia()
@@ -13,5 +14,7 @@ const app = new Elysia()
     logger.info(`[RES] ${request.method} ${request.url} ${set.status}`)
 
 })
+
+app.use(healthRouter)
 
 export default app;

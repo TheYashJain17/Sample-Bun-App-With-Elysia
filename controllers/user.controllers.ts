@@ -7,7 +7,9 @@ export const healthRoute = (context: Context) => {
 
     try {
         
-        successResponse(context, 200, "GoodBye World");
+        return successResponse(context, 200, "GoodBye World");
+
+        // logger.info("Response done")
 
     } catch (error) {
 

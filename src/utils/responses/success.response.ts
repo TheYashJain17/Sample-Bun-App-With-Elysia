@@ -2,7 +2,11 @@ import { Context, } from "elysia"
 
 const successResponse = (context: Context, statusCode: number, data: string | object | []) => {
 
-    const responseObject = {
+    context.set.status = statusCode;
+
+        
+    // const responseObject = {
+    return  {
 
         status: "success",
         success: true,
@@ -10,7 +14,7 @@ const successResponse = (context: Context, statusCode: number, data: string | ob
 
     }
 
-    context.status(statusCode, responseObject);
+    // return context.status(statusCode, responseObject);
 
 }
 
