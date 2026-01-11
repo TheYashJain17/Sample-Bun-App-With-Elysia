@@ -1,9 +1,10 @@
 services:
   database:
     image: postgres:15
+    container_name: "bun-backend"
     ports:
       - "5435:5432"
     environment:
       - POSTGRES_PASSWORD=bunpass
-      - POSTGRESS_DB=bunBackend
+      - POSTGRES_DB=bunbackend
     restart: always
