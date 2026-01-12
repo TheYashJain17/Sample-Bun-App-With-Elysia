@@ -2,6 +2,10 @@ import logger from "../src/utils/logger/logger"
 import errorResponse from "../src/utils/responses/error.response";
 import { Context } from "elysia";
 import successResponse from "../src/utils/responses/success.response";
+import { UserModel } from "../src/models/user.model";
+
+import bcrypt from "bcrypt";
+import dbClient from "../db/client/db.client";
 
 export const healthRoute = (context: Context) => {
 
@@ -9,14 +13,52 @@ export const healthRoute = (context: Context) => {
         
         return successResponse(context, 200, "GoodBye World");
 
-        // logger.info("Response done")
-
     } catch (error) {
 
         logger.error(error);
     
-        errorResponse(context, 500, "Internal Server Error");
+        return errorResponse(context, 500, "Internal Server Error");
 
+    }
+
+}
+
+
+export const registerUser = async(context: Context) => {
+
+    try {
+
+        const {email,name,password} = context.body as UserModel.RegisterUser;
+
+        if(!email || !name || !password){
+
+            return errorResponse(context, 400, "please provide name,email,password");
+
+        }
+
+        const hashedPassword = bcrypt.hash(password, 10);
+
+        const query: string = "INSERT INTO users(name,email,password) VALUES($1,$2,$3) RETURNING *";
+
+        const {rows} = await dbClient.query(query, [name,email,hashedPassword]);
+
+        if(rows.length === 0 || !rows){
+
+            return errorResponse(context, 400, "failed to add user");
+
+        }
+
+        return successResponse(context, 201, rows);
+
+
+
+        
+    } catch (error) {
+
+        logger.error(error);
+
+        return errorResponse(context, 500, "Internal Server Error");
+        
     }
 
 }

@@ -8,7 +8,9 @@
     "migrate": "dotenv -e .env node-pg-migrate up"
   },
   "dependencies": {
+    "@types/bcrypt": "^6.0.0",
     "@types/morgan": "^1.9.10",
+    "@types/pg": "^8.16.0",
     "bcrypt": "^6.0.0",
     "elysia": "latest",
     "jsonwebtoken": "^9.0.3",
