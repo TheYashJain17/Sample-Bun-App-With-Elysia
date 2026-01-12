@@ -1,9 +1,13 @@
 import Elysia from "elysia";
-import { healthRoute } from "../../controllers/user.controllers";
+import { healthRoute, loginUser, registerUser } from "../../controllers/user.controllers";
 import app from "../app";
 
 const healthRouter = new Elysia({prefix: "/health"})
 
 .get("/", healthRoute);
 
-export default healthRouter;
+const userRouter = new Elysia({prefix: "/user"})
+.post("/signup", registerUser)
+.post("/login", loginUser)
+
+export {healthRouter, userRouter};

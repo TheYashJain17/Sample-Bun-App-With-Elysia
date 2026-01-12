@@ -36,11 +36,15 @@ export const registerUser = async(context: Context) => {
 
         }
 
-        const hashedPassword = bcrypt.hash(password, 10);
+        const hashedPassword = await bcrypt.hash(password, 10);
 
         const query: string = "INSERT INTO users(name,email,password) VALUES($1,$2,$3) RETURNING *";
 
+        console.log("The data we are sending is", name, email, hashedPassword)
+
         const {rows} = await dbClient.query(query, [name,email,hashedPassword]);
+
+        logger.info(rows);
 
         if(rows.length === 0 || !rows){
 
@@ -48,7 +52,11 @@ export const registerUser = async(context: Context) => {
 
         }
 
-        return successResponse(context, 201, rows);
+        const user = rows[0];
+
+        const responsetoSend = {id: user?.id, name: user?.name, email: user?.email, created_at: user?.created_at }
+
+        return successResponse(context, 201,responsetoSend);
 
 
 
@@ -78,6 +86,8 @@ export const loginUser = async(context: Context) => {
         const query: string = "SELECT * FROM users WHERE email=$1";
 
         const {rows} = await dbClient.query(query,[email]);
+
+        console.log("The found user is", rows[0]);
 
         if(!rows || rows.length === 0){
 

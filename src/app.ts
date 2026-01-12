@@ -1,6 +1,6 @@
 import {Elysia} from "elysia";
 import logger from "./utils/logger/logger";
-import healthRouter from "./routes/user.routes";
+import {healthRouter, userRouter} from "./routes/user.routes";
 
 
 const app = new Elysia()
@@ -16,5 +16,6 @@ const app = new Elysia()
 })
 
 app.use(healthRouter)
+app.use(userRouter);
 
 export default app;

@@ -8,3 +8,10 @@ services:
       - POSTGRES_PASSWORD=bunpass
       - POSTGRES_DB=bunbackend
     restart: always
+    volumes:
+      - BunAppData:/var/lib/postgresql/data
+
+  
+
+volumes:
+  BunAppData:
