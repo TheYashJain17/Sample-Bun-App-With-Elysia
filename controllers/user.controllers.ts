@@ -62,3 +62,48 @@ export const registerUser = async(context: Context) => {
     }
 
 }
+
+export const loginUser = async(context: Context) => {
+
+    try {
+        
+        const {email,password} = context.body as UserModel.LoginUser;
+
+        if(!email || !password){
+
+            return errorResponse(context,400, "please provide email and password");
+
+        }
+
+        const query: string = "SELECT * FROM users WHERE email=$1";
+
+        const {rows} = await dbClient.query(query,[email]);
+
+        if(!rows || rows.length === 0){
+
+            return errorResponse(context, 400, "User Doesnt Exist");
+                
+        }
+
+        const user = rows[0];
+
+        const isPasswordSame = await bcrypt.compare(password, user.password);
+
+        if(!isPasswordSame){
+
+            return errorResponse(context, 400, "Invalid Email Or Password");
+
+        }
+
+        return successResponse(context, 200, "Login Successful");
+
+
+    } catch (error) {
+
+        logger.error(error);
+
+        return errorResponse(context, 500, "Internal Server Error");
+        
+    }
+
+} 
